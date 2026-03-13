@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado: Anemias Normocíticas e Hemoglobinopatias</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .option-label {
+            transition: all 0.2s ease-in-out;
+        }
+        .option-label:hover:not(.disabled) {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+        .correct-answer {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #166534;
+        }
+        .wrong-answer {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b;
+        }
+        .disabled {
+            pointer-events: none;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-20">
+
+    <!-- Header / Scoreboard -->
+    <div class="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm px-4 py-3 mb-8">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="text-lg md:text-xl font-bold text-slate-800 truncate">
+                <i class="fa-solid fa-stethoscope text-blue-600 mr-2"></i> MedQuiz: Hematologia
+            </h1>
+            <div class="flex gap-4 text-sm font-semibold">
+                <div class="flex items-center gap-1 text-green-600">
+                    <i class="fa-solid fa-check-circle"></i> Acertos: <span id="score-correct">0</span>
+                </div>
+                <div class="flex items-center gap-1 text-red-500">
+                    <i class="fa-solid fa-times-circle"></i> Erros: <span id="score-wrong">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4">
+        
+        <div class="mb-8 text-center">
+            <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">Simulado de Anemias Normocíticas</h2>
+            <p class="text-slate-600">Treinamento para Provas de Residência e ENARE. Tópicos: Hemoglobinopatias, Membranopatias e Anemias Hipo/Normoproliferativas.</p>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="space-y-6">
+            <!-- Questions will be injected here by JavaScript -->
+        </div>
+
+        <div class="mt-12 text-center text-slate-500 text-sm">
+            <p>Boa sorte nos estudos! Compartilhe com seus colegas.</p>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            // TÓPICO 1
+            {
+                id: 1,
+                topic: "Tópico 1: Hemoglobinopatias (Doença Falciforme e Talassemia)",
+                question: "Uma paciente de 21 anos procura o pronto-socorro com quadro de dor difusa intensa, febre sem calafrios, astenia e icterícia. O hemograma revela anemia normocítica e normocrômica com reticulocitose de 7,3%, leucocitose com neutrofilia e trombocitose. O esfregaço de sangue periférico evidencia a presença de drepanócitos e codócitos. Considerando a fisiopatologia da condição de base dessa paciente, assinale a alternativa correta:",
+                options: {
+                    A: "A presença de codócitos é um achado exclusivo de estados de supressão medular aguda.",
+                    B: "A mutação pontual no gene da cadeia alfa da hemoglobina leva à substituição do ácido glutâmico por valina, favorecendo a polimerização celular.",
+                    C: "A polimerização da hemoglobina mutante ocorre predominantemente em estados de oxigenação adequada, aumentando a rigidez da membrana celular.",
+                    D: "A trombocitose observada pode ser justificada por infartos esplênicos repetidos que reduzem o sequestro e a depuração esplênica de plaquetas, além da inflamação sistêmica.",
+                    E: "As hemácias deformadas apresentam maior deformabilidade e menor tendência à hemólise intravascular, o que justifica a reticulocitose."
+                },
+                answer: "D",
+                explanation: "<p><strong>A) Incorreta.</strong> Codócitos (células em alvo) surgem devido ao aumento da relação superfície-volume e são comuns em hemoglobinopatias e estados de regeneração, não sendo exclusivos de supressão medular aguda.</p><p><strong>B) Incorreta.</strong> A mutação ocorre na cadeia beta (gene β), não na cadeia alfa, substituindo ácido glutâmico por valina.</p><p><strong>C) Incorreta.</strong> A polimerização da HbS ocorre em situações de desoxigenação, acidose ou desidratação.</p><p><strong>D) Correta.</strong> A trombocitose na doença falciforme é justificada pelo hipoesplenismo/asplenia funcional (infartos repetidos do baço reduzem o sequestro plaquetário) associado a estados inflamatórios sistêmicos.</p><p><strong>E) Incorreta.</strong> As hemácias (drepanócitos) possuem menor deformabilidade e maior rigidez, com maior tendência à hemólise.</p>"
+            },
+            {
+                id: 2,
+                topic: "Tópico 1: Hemoglobinopatias (Doença Falciforme e Talassemia)",
+                question: "Um paciente sabidamente portador de anemia falciforme (HbSS) apresenta dor em hipocôndrio direito, febre e piora da icterícia basal. Exames de imagem demonstram a presença de cálculos biliares pigmentares negros. Sobre essa complicação hepatobiliar, é correto afirmar:",
+                options: {
+                    A: "A formação dos cálculos decorre da redução da degradação da hemoglobina em biliverdina e heme.",
+                    B: "O excesso de bilirrubina não conjugada, produzida pela hemólise crônica extravascular e intravascular, favorece a precipitação de bilirrubinato de cálcio na vesícula biliar.",
+                    C: "A síndrome do quadrante superior direito na doença falciforme é causada exclusivamente pela obstrução do ducto cístico por cálculos de colesterol.",
+                    D: "A conduta inicial para esse quadro deve priorizar a transfusão sanguínea de rotina para reverter a vaso-oclusão hepática subjacente.",
+                    E: "A isquemia hepática associada ao quadro decorre da vasodilatação reativa crônica do leito esplâncnico."
+                },
+                answer: "B",
+                explanation: "<p><strong>A) Incorreta.</strong> Os cálculos derivam do excesso, e não da redução, da degradação da hemoglobina.</p><p><strong>B) Correta.</strong> A hemólise crônica aumenta muito a bilirrubina não conjugada, que é processada pelo fígado, aumentando sua concentração na bile e precipitando bilirrubinato de cálcio, formando cálculos pigmentares.</p><p><strong>C) Incorreta.</strong> A síndrome do quadrante superior direito engloba causas multifatoriais como colelitíase (cálculos pigmentares, não de colesterol), colecistite, isquemia hepática por vaso-oclusão e sequestro hepático.</p><p><strong>D) Incorreta.</strong> Transfusão não é rotina para toda crise vaso-oclusiva; o manejo inicial foca em analgesia e hidratação.</p><p><strong>E) Incorreta.</strong> A isquemia hepática decorre da vaso-oclusão causada pelas hemácias falcizadas nos sinusoides, e não de vasodilatação.</p>"
+            },
+            {
+                id: 3,
+                topic: "Tópico 1: Hemoglobinopatias (Doença Falciforme e Talassemia)",
+                question: "Durante o atendimento inicial de um paciente em crise vaso-oclusiva dolorosa por doença falciforme, a equipe médica discute o manejo terapêutico adequado. Qual das seguintes condutas está alinhada às diretrizes de suporte rápido?",
+                options: {
+                    A: "Iniciar analgesia com opioides apenas após 2 horas de observação clínica para evitar mascarar sintomas abdominais agudos.",
+                    B: "Fornecer oxigênio suplementar de rotina para todos os pacientes visando reverter a falcização, independentemente da saturação de oxigênio basal.",
+                    C: "Administrar analgesia precoce, idealmente em até 30 minutos da triagem, utilizando dipirona ou paracetamol associados a opioides em casos de dor moderada a intensa.",
+                    D: "Realizar exsanguinotransfusão imediata como primeira linha de tratamento para interromper a crise álgica.",
+                    E: "Restringir rigorosamente a hidratação venosa em todos os casos para evitar cor pulmonale agudo."
+                },
+                answer: "C",
+                explanation: "<p><strong>A) Incorreta.</strong> A analgesia deve ser precoce (em até 30-60 min), não se devendo aguardar horas por medo de mascarar sintomas.</p><p><strong>B) Incorreta.</strong> O oxigênio é indicado apenas em pacientes que cursam com hipoxemia.</p><p><strong>C) Correta.</strong> A conduta inclui analgesia rápida na primeira meia hora ou hora com analgésicos comuns, anti-inflamatórios (se não houver contraindicação) e opioides conforme a dor.</p><p><strong>D) Incorreta.</strong> Exsanguinotransfusão é reservada para quadros neurológicos e complicações de altíssima gravidade, não é linha de frente analgésica.</p><p><strong>E) Incorreta.</strong> A hidratação venosa ou oral deve ser mantida com cautela, mas não rigorosamente restrita em todos os casos.</p>"
+            },
+            {
+                id: 4,
+                topic: "Tópico 1: Hemoglobinopatias (Doença Falciforme e Talassemia)",
+                question: "Uma mulher de 32 anos com histórico de palidez crônica e icterícia leve intermitente, submetida a colecistectomia prévia por colelitíase, apresenta hemograma com anemia microcítica, hipocrômica, poiquilocitose, policromasia, hemácias em alvo e reticulócitos de 12,8%. A eletroforese de hemoglobina por HPLC seria fundamental para esclarecer o diagnóstico. Qual alteração laboratorial confirmatória é mais provável para o diagnóstico de Beta-talassemia minor?",
+                options: {
+                    A: "Aumento isolado e expressivo da hemoglobina S (HbS) com ausência de hemoglobina A (HbA).",
+                    B: "Elevação das frações de hemoglobina A2 (composta por 2 cadeias alfa e 2 delta) e hemoglobina Fetal (composta por 2 alfa e 2 gama).",
+                    C: "Redução drástica da hemoglobina Fetal acompanhada de polimerização de cadeias beta isoladas.",
+                    D: "Presença exclusiva de hemoglobina composta por cadeias zeta e alfa, indicando mutação no cromossomo 16.",
+                    E: "Aumento isolado da hemoglobina A, composta por 2 cadeias alfa e 2 beta, associado à depleção dos estoques de ferro."
+                },
+                answer: "B",
+                explanation: "<p><strong>A) Incorreta.</strong> A ausência de HbA com alta HbS seria o padrão de Anemia Falciforme (HbSS), e não Talassemia minor.</p><p><strong>B) Correta.</strong> Na Beta-talassemia minor, a redução da cadeia beta induz um aumento compensatório das hemoglobina A2 (2 alfa, 2 delta) e hemoglobina F (2 alfa, 2 gama).</p><p><strong>C) Incorreta.</strong> A hemoglobina fetal costuma estar aumentada ou mantida persistente nesses quadros, não reduzida drasticamente.</p><p><strong>D) Incorreta.</strong> Cadeias zeta referem-se ao cromossomo 16 e atuam no desenvolvimento embrionário (ligadas às alfa talassemias), o quadro pede beta-talassemia (cromossomo 11).</p><p><strong>E) Incorreta.</strong> Na beta-talassemia há redução da produção de cadeias beta, portanto a HbA está reduzida relativamente, e os estoques de ferro costumam estar normais ou altos, diferindo da anemia ferropriva.</p>"
+            },
+            {
+                id: 5,
+                topic: "Tópico 1: Hemoglobinopatias (Doença Falciforme e Talassemia)",
+                question: "Na fisiopatologia da dor abdominal difusa associada a uma crise álgica na doença falciforme, múltiplos mecanismos estão envolvidos. Considerando as alterações descritas, assinale a alternativa correta sobre a gênese desse sintoma:",
+                options: {
+                    A: "A dor abdominal é primariamente causada pela hiperproliferação da medula óssea no espaço trabecular das vértebras lombares.",
+                    B: "A isquemia tecidual dolorosa ocorre porque os drepanócitos aderem ao endotélio vascular e obstruem a microcirculação.",
+                    C: "O sintoma álgico abdominal na doença falciforme descarta a possibilidade de complicações biliares, como a colecistite.",
+                    D: "A dor é resultado direto da ação tóxica da bilirrubina não conjugada sobre o plexo celíaco.",
+                    E: "A redução da bilirrubina indireta no sangue periférico atua como gatilho direto para a vaso-oclusão mesentérica."
+                },
+                answer: "B",
+                explanation: "<p><strong>A) Incorreta.</strong> A dor resulta da vaso-oclusão periférica, esplâncnica ou óssea, não da medula hiperproliferativa em si.</p><p><strong>B) Correta.</strong> Hemácias falcizadas obstruem a microcirculação e geram infartos e isquemia tecidual, que é extremamente dolorosa.</p><p><strong>C) Incorreta.</strong> Em pacientes com doença falciforme, a dor abdominal também exige investigação de complicações biliares (colecistite) devido à alta incidência de cálculos pigmentares.</p><p><strong>D) Incorreta.</strong> A bilirrubina não causa dor por toxicidade nervosa direta; a dor biliar vem de obstrução ou inflamação vesicular.</p><p><strong>E) Incorreta.</strong> Na hemólise, a bilirrubina indireta encontra-se elevada, não reduzida, e ela não causa a oclusão microvascular diretamente.</p>"
+            },
+            {
+                id: 6,
+                topic: "Tópico 1: Hemoglobinopatias (Doença Falciforme e Talassemia)",
+                question: "Sobre o uso de transfusões de hemácias na doença falciforme aguda, avalie as assertivas e indique a opção adequada:",
+                options: {
+                    A: "A transfusão simples é indicada de rotina para todos os pacientes que se apresentam com crise dolorosa não complicada, visando elevar a hemoglobina para valores normais.",
+                    B: "O uso de ácido fólico substitui a necessidade de transfusões em episódios de sequestro esplênico agudo grave.",
+                    C: "A transfusão está reservada para situações de gravidade, como anemia aguda com queda importante da hemoglobina em relação ao basal, sequestro esplênico/hepático, acidente vascular cerebral e síndrome torácica aguda.",
+                    D: "A exsanguinotransfusão é contraindicada na doença falciforme por aumentar o risco de aloimunização.",
+                    E: "A transfusão de hemácias deve ser sempre acompanhada de esplenectomia profilática no mesmo tempo cirúrgico."
+                },
+                answer: "C",
+                explanation: "<p><strong>A) Incorreta.</strong> Transfusão nunca é rotina para crise álgica não complicada.</p><p><strong>B) Incorreta.</strong> Ácido fólico é suplemento para hiperproliferação crônica; sequestro agudo com choque exige transfusão.</p><p><strong>C) Correta.</strong> As indicações corretas de transfusão são graves e precisas: queda da hemoglobina basal, sequestro esplênico ou hepático, AVC, Síndrome Torácica Aguda ou disfunções orgânicas severas.</p><p><strong>D) Incorreta.</strong> A exsanguinotransfusão é indicada em quadros extremamente graves para reduzir rapidamente o percentual de HbS sem aumentar a viscosidade.</p><p><strong>E) Incorreta.</strong> Não há obrigatoriedade ou indicação de esplenectomia profilática associada à transfusão.</p>"
+            },
+            // TÓPICO 2
+            {
+                id: 7,
+                topic: "Tópico 2: Membranopatias e Crise Aplástica (Esferocitose e Parvovírus B19)",
+                question: "Uma adolescente de 16 anos inicia quadro de febre de 38,7°C e mialgia, sendo inicialmente tratada para infecção do trato urinário. Dias depois, evolui com dispneia progressiva, palidez intensa (3+/4+), síncope e taquicardia. O exame abdominal revela espaço de Traube ocupado. Os exames evidenciam Hb 4,5 g/dL, VCM 90 fL, CHCM 37%, leucócitos normais e reticulócitos de 0,3%. O esfregaço mostra esferócitos. Qual é a interpretação fisiopatológica mais precisa para o quadro agudo?",
+                options: {
+                    A: "Trata-se de uma falência medular global secundária ao uso prévio de antibióticos (sulfametoxazol-trimetoprima), manifestando-se com pancitopenia.",
+                    B: "A paciente apresenta uma supressão transitória da eritropoiese, caracterizando uma crise aplástica aguda, provável infecção viral sobreposta a uma anemia hemolítica crônica de base.",
+                    C: "A reticulocitopenia reflete uma resposta compensatória adequada da medula óssea à hemólise intravascular maciça aguda induzida pelo frio.",
+                    D: "O espaço de Traube ocupado indica a presença fisiológica de ar no fundo gástrico, sem correlação com esplenomegalia.",
+                    E: "A elevação do CHCM e a presença de esferócitos apontam inequivocamente para uma deficiência congênita da enzima G6PD exacerbada por estresse oxidativo."
+                },
+                answer: "B",
+                explanation: "<p><strong>A) Incorreta.</strong> A paciente tem leucócitos e plaquetas normais, o que descarta aplasia global medicamentosa, focando em crise aplástica seletiva da série vermelha.</p><p><strong>B) Correta.</strong> Os reticulócitos muito baixos frente a uma anemia tão grave com infecção prodrômica apontam para supressão temporária da eritropoiese (crise aplástica), classicamente por Parvovírus B19 agindo sobre a esferocitose hereditária de base.</p><p><strong>C) Incorreta.</strong> Hemólise acentuada geraria reticulocitose, não reticulocitopenia.</p><p><strong>D) Incorreta.</strong> O espaço de Traube ocupado traduz a perda do timpanismo (ar gástrico), sinal clínico sugestivo de aumento do baço (esplenomegalia).</p><p><strong>E) Incorreta.</strong> CHCM alto e esferócitos são marcas da esferocitose hereditária, uma membranopatia, e não enzimopatia como a G6PD.</p>"
+            },
+            {
+                id: 8,
+                topic: "Tópico 2: Membranopatias e Crise Aplástica (Esferocitose e Parvovírus B19)",
+                question: "O irmão da paciente do caso anterior também investiga anemia crônica. Seus exames revelam reticulócitos de 4,9%, LDH aumentada, bilirrubina indireta de 1,4 mg/dL e uma curva de fragilidade osmótica desviada (fragilidade aumentada). Sobre a base conceitual do teste de fragilidade osmótica e sua correlação clínica, é correto afirmar:",
+                options: {
+                    A: "O teste avalia a resistência da membrana eritrocitária utilizando soluções hiperosmolares que promovem desidratação celular e falcização.",
+                    B: "Em soluções de concentração salina progressivamente menor, as hemácias normais sofrem hemólise antes daquelas com menor relação superfície/volume.",
+                    C: "Na esferocitose hereditária, as hemácias possuem menor capacidade de distensão da membrana; assim, a água entra nas células por osmose em meios hipotônicos, causando hemólise mais precocemente.",
+                    D: "O teste confirma o diagnóstico de anemia hemolítica autoimune ao demonstrar a ligação de anticorpos IgG à superfície do eritrócito.",
+                    E: "O aumento da fragilidade osmótica descarta qualquer etiologia hereditária, sendo patognomônico de anemias carenciais severas."
+                },
+                answer: "C",
+                explanation: "<p><strong>A) Incorreta.</strong> O teste usa soluções progressivamente salinas e hipotônicas, não hiperosmolares.</p><p><strong>B) Incorreta.</strong> Hemácias normais resistem mais e só sofrem hemólise em concentrações mais baixas; as anormais (esferócitos) rompem antes.</p><p><strong>C) Correta.</strong> Na esferocitose, a célula já perdeu área de superfície e é rígida (menor relação superfície/volume). Quando a água entra em meio hipotônico, a célula incha e rompe prematuramente.</p><p><strong>D) Incorreta.</strong> O teste que identifica autoanticorpos (IgG/C3) é o de Coombs Direto (Antiglobulina Direta), não a fragilidade osmótica.</p><p><strong>E) Incorreta.</strong> Pelo contrário, o aumento da fragilidade apoia fortemente o diagnóstico de anormalidades de membrana hereditárias.</p>"
+            },
+            {
+                id: 9,
+                topic: "Tópico 2: Membranopatias e Crise Aplástica (Esferocitose e Parvovírus B19)",
+                question: "Em relação aos diagnósticos diferenciais e exames confirmatórios de um paciente com anemia normocítica e normocrômica grave associada à presença de esferócitos no esfregaço periférico, qual é o passo investigativo inicial fundamental para distinguir a esferocitose hereditária de sua principal entidade imitadora?",
+                options: {
+                    A: "Solicitação de mielograma imediato para afastar mieloftise.",
+                    B: "Dosagem sérica de vitamina B12 e ácido fólico.",
+                    C: "Realização do teste da antiglobulina direta (Coombs direto) para excluir anemia hemolítica autoimune.",
+                    D: "Dosagem de hepcidina plasmática para diferenciar de anemia inflamatória crônica.",
+                    E: "Ultrassonografia abdominal para quantificar a taxa de infiltração gordurosa hepática."
+                },
+                answer: "C",
+                explanation: "<p><strong>A) Incorreta.</strong> Mielograma não é rotina inicial e mieloftise cursaria com dacriócitos e pancitopenia.</p><p><strong>B) Incorreta.</strong> Anemias carenciais geram macro/microcitose, o diferencial principal de esferócitos normocíticos é outro.</p><p><strong>C) Correta.</strong> A Anemia Hemolítica Autoimune (AHAI) é o grande simulador da Esferocitose, cursando também com esferócitos e hemólise. O Teste de Coombs Direto diferencia se a causa é imune (positivo) ou não (negativo).</p><p><strong>D) Incorreta.</strong> Hepcidina é útil na investigação da anemia de doença crônica, não de hemólise com esferócitos.</p><p><strong>E) Incorreta.</strong> Ultrassom foca na vesícula/baço, não na infiltração gordurosa no diferencial de esferócitos.</p>"
+            },
+            {
+                id: 10,
+                topic: "Tópico 2: Membranopatias e Crise Aplástica (Esferocitose e Parvovírus B19)",
+                question: "Confirmada a hipótese de crise aplástica por Parvovírus B19 em um paciente com esferocitose hereditária, a conduta terapêutica imediata recomendada para o quadro agudo descrito (Hb 4,5 g/dL, síncope, taquicardia) consiste em:",
+                options: {
+                    A: "Início imediato de corticoterapia em altas doses e imunoglobulina intravenosa visando reverter a atividade autoimune.",
+                    B: "Esplenectomia de urgência, independentemente do estado clínico, pois o baço é o principal local de destruição celular.",
+                    C: "Suporte transfusional imediato com concentrado de hemácias devido à anemia aguda grave e sintomática, acompanhado de monitorização clínica.",
+                    D: "Suplementação de altas doses de sulfato ferroso e eritropoietina recombinante, aguardando a resposta reticulocitária em 48 horas.",
+                    E: "Administração de agentes quelantes de ferro para evitar a toxicidade hepática aguda."
+                },
+                answer: "C",
+                explanation: "<p><strong>A) Incorreta.</strong> A crise aplástica por Parvovírus em paciente imunocompetente não exige imunossupressão, pois não é mediada por anticorpos.</p><p><strong>B) Incorreta.</strong> Esplenectomia na urgência de uma crise aplástica não é o manejo; aborda-se eletivamente a doença de base posteriormente.</p><p><strong>C) Correta.</strong> A conduta principal e urgente frente à descompensação clínica severa (Hb 4.5, síncope) por falha medular transitória é o suporte transfusional imediato com concentrado de hemácias e monitorização.</p><p><strong>D) Incorreta.</strong> A medula está bloqueada transitoriamente pelo vírus, ferro e EPO não terão ação no resgate agudo da eritropoiese nesse cenário.</p><p><strong>E) Incorreta.</strong> Quelantes de ferro são usados para sobrecarga crônica de múltiplas transfusões, sem papel na intercorrência aguda.</p>"
+            },
+            {
+                id: 11,
+                topic: "Tópico 2: Membranopatias e Crise Aplástica (Esferocitose e Parvovírus B19)",
+                question: "O espaço de Traube é uma área anatômica importante na semiologia abdominal. A perda do timpanismo normal (espaço de Traube ocupado) observado na paciente com esferocitose hereditária indica:",
+                options: {
+                    A: "Redução do volume do lobo esquerdo do fígado.",
+                    B: "Ocupação do quadrante superior esquerdo por esplenomegalia, onde o baço aumentado se expande para baixo e medialmente, substituindo a área do estômago cheio de ar.",
+                    C: "Presença de grande quantidade de ascite livre na cavidade abdominal pélvica.",
+                    D: "Aumento compensatório do timpanismo devido à distensão gasosa exacerbada do cólon transverso.",
+                    E: "Atrofia esplênica funcional (autosplenectomia) típica de crises vaso-oclusivas de repetição crônicas."
+                },
+                answer: "B",
+                explanation: "<p><strong>A) Incorreta.</strong> O espaço de traube não se correlaciona anatomicamente com o fígado à direita.</p><p><strong>B) Correta.</strong> O espaço anatômico delimitado no quadrante superior esquerdo fica maciço à percussão quando o baço cresce craniocaudalmente e medialmente, substituindo o timpanismo fisiológico do estômago.</p><p><strong>C) Incorreta.</strong> Ascite pélvica daria macicez móvel em flancos, e não ocupação isolada do espaço de Traube superiormente.</p><p><strong>D) Incorreta.</strong> Ocorreria o contrário (timpanismo), e a 'ocupação' denota macicez.</p><p><strong>E) Incorreta.</strong> Atrofia do baço não causaria massa percutível (Traube ficaria livre).</p>"
+            },
+            {
+                id: 12,
+                topic: "Tópico 2: Membranopatias e Crise Aplástica (Esferocitose e Parvovírus B19)",
+                question: "Para a confirmação definitiva da esferocitose hereditária, após ultrapassada a crise aguda, testes específicos de membrana eritrocitária são indicados. Qual o exame atualmente considerado o mais sensível e específico para esse fim?",
+                options: {
+                    A: "Eletroforese de hemoglobina em pH alcalino.",
+                    B: "Teste de falcização (metabissulfito de sódio).",
+                    C: "Dosagem quantitativa da enzima piruvato quinase.",
+                    D: "Teste de ligação da eosina-5-maleimida (EMA) por citometria de fluxo.",
+                    E: "Mielograma com coloração de Perls (azul da Prússia)."
+                },
+                answer: "D",
+                explanation: "<p><strong>A) Incorreta.</strong> Usada para identificar hemoglobinopatias, como as HbS ou talassemias.</p><p><strong>B) Incorreta.</strong> Avalia a indução mecânica de afoiçamento (pesquisa de drepanócitos).</p><p><strong>C) Incorreta.</strong> Útil para investigar enzimopatias específicas do eritrócito.</p><p><strong>D) Correta.</strong> O teste de EMA-binding (eosina-5-maleimida) analisado por citometria de fluxo possui alta sensibilidade e especificidade, sendo o preferencial para diagnosticar defeitos das proteínas de membrana na esferocitose hereditária.</p><p><strong>E) Incorreta.</strong> Avalia ferro de depósito (sideroblastos) na medula.</p>"
+            },
+            // TÓPICO 3
+            {
+                id: 13,
+                topic: "Tópico 3: Anemias Normocíticas Hipo/Normoproliferativas",
+                question: "A eritropoietina (EPO) é essencial para a regulação da eritropoiese. Considerando a fisiopatologia da anemia na Doença Renal Crônica (DRC), marque a alternativa correta:",
+                options: {
+                    A: "A EPO é sintetizada primariamente pelos macrófagos alveolares em resposta à hipóxia sistêmica.",
+                    B: "Em condições de baixa tensão de oxigênio, ocorre a degradação acelerada do fator induzido por hipóxia (HIF), o que inibe a transcrição do gene da EPO.",
+                    C: "A anemia da DRC é desencadeada exclusivamente pelo bloqueio da absorção de vitamina B12 no íleo terminal secundário à uremia.",
+                    D: "Na DRC, as células intersticiais peritubulares renais sofrem danos, reduzindo a produção de EPO, o que se soma a fatores como inflamação crônica, toxinas urêmicas encurtando a meia-vida das hemácias e deficiência funcional de ferro.",
+                    E: "A uremia aumenta a sobrevida das hemácias circulantes de 120 para cerca de 180 dias como mecanismo compensatório à falta de EPO."
+                },
+                answer: "D",
+                explanation: "<p><strong>A) Incorreta.</strong> A EPO é produzida pelas células intersticiais peritubulares nos rins, não por macrófagos alveolares.</p><p><strong>B) Incorreta.</strong> Na hipóxia, o HIF não é degradado, ele é estabilizado, e assim consegue migrar ao núcleo para transcrever o gene da EPO.</p><p><strong>C) Incorreta.</strong> DRC é patologia complexa, seu mecanismo principal não é déficit de B12 ileal.</p><p><strong>D) Correta.</strong> A DRC junta a queda da EPO (dano nas células peritubulares) com o estado inflamatório (hepcidina alta limitando o ferro) e o efeito das toxinas urêmicas (reduzindo a sobrevida da hemácia).</p><p><strong>E) Incorreta.</strong> A uremia prejudica a membrana eritrocitária, reduzindo e não aumentando a meia-vida da hemácia.</p>"
+            },
+            {
+                id: 14,
+                topic: "Tópico 3: Anemias Normocíticas Hipo/Normoproliferativas",
+                question: "A anemia da inflamação crônica (ou de doença crônica) é uma causa frequente de anemia normocítica. O principal mecanismo fisiopatológico subjacente envolve o peptídeo hepcidina. Sobre o papel da hepcidina, é correto afirmar:",
+                options: {
+                    A: "Citocinas inflamatórias, como a IL-6, inibem a produção de hepcidina pelos hepatócitos, promovendo uma absorção desenfreada de ferro.",
+                    B: "A hepcidina liga-se à ferroportina nos enterócitos e macrófagos, provocando a internalização e degradação dessa proteína, o que retém o ferro no sistema reticuloendotelial e gera deficiência funcional de ferro para a medula óssea.",
+                    C: "O aumento da hepcidina favorece a exportação massiva de ferro dos macrófagos para o plasma, caracterizando um estado de hiperferremia circulante.",
+                    D: "A hepcidina atua primariamente estimulando a diferenciação dos proeritroblastos na medula óssea, independentemente dos níveis séricos de ferro.",
+                    E: "Na anemia de doença crônica, os estoques corporais totais de ferro encontram-se invariavelmente esgotados (deficiência absoluta de ferro)."
+                },
+                answer: "B",
+                explanation: "<p><strong>A) Incorreta.</strong> Citocinas inflamatórias, como a IL-6, estimulam ativamente a produção hepática de hepcidina.</p><p><strong>B) Correta.</strong> Ao se ligar à ferroportina nos enterócitos e macrófagos, a hepcidina bloqueia a saída de ferro. Ele fica 'preso' e indisponível para uso, configurando a deficiência funcional.</p><p><strong>C) Incorreta.</strong> A hepcidina provoca retenção do ferro nos macrófagos, causando hipoferremia (baixo ferro no sangue).</p><p><strong>D) Incorreta.</strong> A hepcidina atua no eixo de internalização da ferroportina (reguladora do ferro) e não diretamente na diferenciação celular.</p><p><strong>E) Incorreta.</strong> Na doença crônica, os estoques podem estar normais ou até altos, mas o ferro é não utilizável (sequestrado).</p>"
+            },
+            {
+                id: 15,
+                topic: "Tópico 3: Anemias Normocíticas Hipo/Normoproliferativas",
+                question: "A avaliação laboratorial de anemias frequentemente utiliza a contagem de reticulócitos para inferir a capacidade de resposta da medula óssea. Quando a interpretação clínica indica 'reticulócitos normais: produção inadequada para o grau de anemia', isso significa que:",
+                options: {
+                    A: "O número absoluto de reticulócitos reflete uma produção medular exacerbada, típica de anemias hemolíticas compensadas.",
+                    B: "A contagem encontra-se dentro dos valores de referência absolutos, mas, diante da gravidade da anemia, evidencia que a medula óssea não está respondendo com o aumento de produção esperado para compensar a falta de hemácias.",
+                    C: "O diagnóstico mais provável é de um sangramento agudo volumoso ocorrido há menos de duas horas.",
+                    D: "A morfologia das hemácias apresenta acentuada macrocitose, impedindo a leitura adequada do índice reticulocitário pelos contadores automatizados.",
+                    E: "A medula óssea está produzindo células com hemoglobinas mutantes que não são detectadas pelos corantes supravitais."
+                },
+                answer: "B",
+                explanation: "<p><strong>A) Incorreta.</strong> Produção exacerbada (compensada) mostraria reticulócitos muito elevados em valor absoluto.</p><p><strong>B) Correta.</strong> 'Inadequado' significa que o valor pode até cair dentro da referência populacional normal, mas frente a uma queda brusca de massa eritrocitária, a medula falhou em não estar produzindo muito mais reticulócitos para compensar a falta.</p><p><strong>C) Incorreta.</strong> Sangramentos geralmente invocam resposta macrocítica reacional rápida após 24-48h.</p><p><strong>D) Incorreta.</strong> Não existe limitação dos contadores sobre morfologias que proíbam a leitura nesse sentido.</p><p><strong>E) Incorreta.</strong> Os corantes supravitais coram o RNA residual no reticulócito de qualquer variante.</p>"
+            },
+            {
+                id: 16,
+                topic: "Tópico 3: Anemias Normocíticas Hipo/Normoproliferativas",
+                question: "Uma paciente de 45 anos é diagnosticada com Hipotireoidismo secundário à Tireoidite de Hashimoto e apresenta no hemograma uma anemia normocítica e normocrômica com reticulócitos baixos. Qual é o principal mecanismo fisiopatológico que explica esse achado hematológico?",
+                options: {
+                    A: "O excesso de hormônio tireoidiano estimula a destruição periférica das hemácias via autoanticorpos quentes.",
+                    B: "A redução da taxa metabólica basal provocada pelos baixos níveis de T3 e T4 diminui a demanda tecidual de oxigênio, o que reduz o estímulo para a produção renal de eritropoietina e, consequentemente, reduz a eritropoiese.",
+                    C: "O hipotireoidismo inibe diretamente a enzima ferroquelatase na medula óssea, impedindo a incorporação do ferro à protoporfirina IX.",
+                    D: "Ocorre um aumento paradoxal da taxa metabólica sistêmica que consome rapidamente os eritrócitos maduros na microcirculação.",
+                    E: "O principal mecanismo é a ocupação do espaço medular por tecido fibroso espesso secundário à inflamação crônica da tireoide."
+                },
+                answer: "B",
+                explanation: "<p><strong>A) Incorreta.</strong> Hipotireoidismo é falta (não excesso) do hormônio, e não atua mediando anticorpos contra a hemácia ativamente na membrana.</p><p><strong>B) Correta.</strong> Com a queda da T3 e T4, há redução no metabolismo celular, demandando menos oxigênio. Os sensores renais interpretam essa menor demanda e diminuem a síntese de EPO, refreando a estimulação medular de hemácias (hipoproliferação).</p><p><strong>C) Incorreta.</strong> O hipotireoidismo não inibe diretamente as enzimas da via da porfirina.</p><p><strong>D) Incorreta.</strong> Ocorre o inverso, uma redução do metabolismo basal.</p><p><strong>E) Incorreta.</strong> Tecido fibroso na medula é mieloftise (ou mielofibrose primária), não o mecanismo principal do Hashimoto.</p>"
+            },
+            {
+                id: 17,
+                topic: "Tópico 3: Anemias Normocíticas Hipo/Normoproliferativas",
+                question: "A aplasia medular é caracterizada por falência da hematopoiese e consequente pancitopenia. Sobre a fisiopatologia da aplasia medular adquirida, assinale a correta:",
+                options: {
+                    A: "Ocorre predominantemente por hiperplasia reativa de macrófagos que fagocitam células-tronco saudáveis no baço.",
+                    B: "É caracterizada pela invasão da medula óssea por células neoplásicas metastáticas (mieloftise).",
+                    C: "O mecanismo na maioria dos casos é autoimune, em que linfócitos T ativados liberam citocinas inflamatórias (como interferon-y e TNF-a) que induzem apoptose das células-tronco hematopoéticas.",
+                    D: "Manifesta-se classicamente com reticulocitose intensa e aumento compensatório das plaquetas no sangue periférico.",
+                    E: "A medula óssea apresenta-se hipercelular, porém com intensa maturação megaloblástica ineficaz."
+                },
+                answer: "C",
+                explanation: "<p><strong>A) Incorreta.</strong> Hemofagocitose reativa (síndrome hemofagocítica) é outro quadro distinto e agudo.</p><p><strong>B) Incorreta.</strong> Invasão por neoplasia chama-se mieloftise, não aplasia medular.</p><p><strong>C) Correta.</strong> A aplasia é predominantemente um ataque autoimune em que os linfócitos T destroem as células progenitoras hematopoéticas na medula através de inflamação e apoptose direta.</p><p><strong>D) Incorreta.</strong> Como a medula faliu globalmente, as contagens de reticulócitos e plaquetas estarão baixíssimas (pancitopenia).</p><p><strong>E) Incorreta.</strong> A medula apresenta-se hipocelular/vazia, frequentemente substituída por gordura.</p>"
+            },
+            {
+                id: 18,
+                topic: "Tópico 3: Anemias Normocíticas Hipo/Normoproliferativas",
+                question: "A mieloftise é uma causa de anemia normocítica e normocrômica hipoproliferativa. Qual achado morfológico no esfregaço de sangue periférico é classicamente associado a essa condição, auxiliando na suspeita de infiltração medular?",
+                options: {
+                    A: "Drepanócitos (hemácias em foice).",
+                    B: "Codócitos (hemácias em alvo).",
+                    C: "Esferócitos de tamanho reduzido sem palidez central.",
+                    D: "Dacriócitos (hemácias em lágrima).",
+                    E: "Corpúsculos de Heinz."
+                },
+                answer: "D",
+                explanation: "<p><strong>A) Incorreta.</strong> Drepanócito é marca da Doença Falciforme.</p><p><strong>B) Incorreta.</strong> Codócitos são para hemoglobinopatias (como Talassemia) ou hepatopatias.</p><p><strong>C) Incorreta.</strong> Esferócitos referem-se a deficiências de membrana citoesquelética.</p><p><strong>D) Correta.</strong> A infiltração medular (fibrose, neoplasia, etc.) corrompe a arquitetura do estroma. Ao tentar sair da medula para o sangue, a hemácia se espreme e se deforma permanentemente em 'formato de gota' ou lágrima (dacriócito).</p><p><strong>E) Incorreta.</strong> Corpúsculos de Heinz são achados de precipitação de globina oxidada, típico em G6PD.</p>"
+            }
+        ];
+
+        let scoreCorrect = 0;
+        let scoreWrong = 0;
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        quizData.forEach((item, index) => {
+            // Create Card
+            const card = document.createElement('div');
+            card.className = "bg-white rounded-xl shadow-sm border border-slate-200 p-6 md:p-8";
+            
+            // Topic Label
+            const topicLabel = document.createElement('div');
+            topicLabel.className = "text-xs font-bold uppercase tracking-wider text-blue-600 mb-3";
+            topicLabel.innerText = item.topic;
+            
+            // Question Title
+            const questionTitle = document.createElement('h3');
+            questionTitle.className = "text-lg font-semibold text-slate-800 mb-4 leading-relaxed";
+            questionTitle.innerHTML = `<span class="text-slate-400 mr-1">Q${index + 1}.</span> ${item.question}`;
+
+            // Options Form
+            const form = document.createElement('div');
+            form.className = "space-y-3 mb-6";
+            
+            for (const [key, value] of Object.entries(item.options)) {
+                const optionWrapper = document.createElement('label');
+                optionWrapper.className = `option-label flex items-start p-4 border border-slate-200 rounded-lg cursor-pointer bg-white`;
+                optionWrapper.id = `label-q${item.id}-${key}`;
+                
+                const radioInput = document.createElement('input');
+                radioInput.type = "radio";
+                radioInput.name = `question-${item.id}`;
+                radioInput.value = key;
+                radioInput.className = "mt-1 mr-3 h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300";
+                
+                const spanText = document.createElement('span');
+                spanText.className = "text-slate-700 leading-snug";
+                spanText.innerHTML = `<strong class="text-slate-900 mr-1">${key})</strong> ${value}`;
+
+                optionWrapper.appendChild(radioInput);
+                optionWrapper.appendChild(spanText);
+                form.appendChild(optionWrapper);
+            }
+
+            // Action Area
+            const actionDiv = document.createElement('div');
+            actionDiv.className = "flex items-center gap-4";
+
+            const btnSubmit = document.createElement('button');
+            btnSubmit.className = "bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-6 rounded-lg shadow-sm transition-colors";
+            btnSubmit.innerText = "Responder";
+            
+            const errorMsg = document.createElement('span');
+            errorMsg.className = "text-red-500 text-sm hidden";
+            errorMsg.innerText = "Selecione uma alternativa antes de responder.";
+
+            actionDiv.appendChild(btnSubmit);
+            actionDiv.appendChild(errorMsg);
+
+            // Feedback Area (Hidden initially)
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.className = "mt-6 p-5 rounded-lg border hidden";
+            feedbackDiv.id = `feedback-q${item.id}`;
+
+            // Event Listener for the button
+            btnSubmit.addEventListener('click', () => {
+                const selected = document.querySelector(`input[name="question-${item.id}"]:checked`);
+                
+                if (!selected) {
+                    errorMsg.classList.remove('hidden');
+                    return;
+                }
+                
+                errorMsg.classList.add('hidden');
+                btnSubmit.disabled = true;
+                btnSubmit.innerText = "Respondido";
+                btnSubmit.classList.add("bg-slate-300", "text-slate-500", "cursor-not-allowed");
+                btnSubmit.classList.remove("bg-blue-600", "hover:bg-blue-700");
+
+                // Disable all radio buttons for this question
+                const allRadios = document.querySelectorAll(`input[name="question-${item.id}"]`);
+                allRadios.forEach(radio => {
+                    radio.disabled = true;
+                    document.getElementById(`label-q${item.id}-${radio.value}`).classList.add('disabled');
+                });
+
+                const userAnwser = selected.value;
+                const isCorrect = userAnwser === item.answer;
+
+                // Update Score
+                if(isCorrect) {
+                    scoreCorrect++;
+                    document.getElementById('score-correct').innerText = scoreCorrect;
+                } else {
+                    scoreWrong++;
+                    document.getElementById('score-wrong').innerText = scoreWrong;
+                }
+
+                // Highlight Answers
+                const correctLabel = document.getElementById(`label-q${item.id}-${item.answer}`);
+                correctLabel.classList.add('correct-answer');
+                
+                if (!isCorrect) {
+                    const wrongLabel = document.getElementById(`label-q${item.id}-${userAnwser}`);
+                    wrongLabel.classList.add('wrong-answer');
+                }
+
+                // Show Feedback
+                feedbackDiv.classList.remove('hidden');
+                if (isCorrect) {
+                    feedbackDiv.classList.add('bg-green-50', 'border-green-200');
+                    feedbackDiv.innerHTML = `
+                        <div class="flex items-center text-green-700 font-bold mb-3 text-lg">
+                            <i class="fa-solid fa-circle-check mr-2"></i> Você acertou! (Gabarito: ${item.answer})
+                        </div>
+                        <div class="text-slate-700 space-y-3 text-sm leading-relaxed">${item.explanation}</div>
+                    `;
+                } else {
+                    feedbackDiv.classList.add('bg-slate-50', 'border-slate-200');
+                    feedbackDiv.innerHTML = `
+                        <div class="flex items-center text-red-600 font-bold mb-3 text-lg">
+                            <i class="fa-solid fa-circle-xmark mr-2"></i> Você errou. O gabarito correto é a letra ${item.answer}.
+                        </div>
+                        <div class="text-slate-700 space-y-3 text-sm leading-relaxed">${item.explanation}</div>
+                    `;
+                }
+            });
+
+            // Append elements to card
+            card.appendChild(topicLabel);
+            card.appendChild(questionTitle);
+            card.appendChild(form);
+            card.appendChild(actionDiv);
+            card.appendChild(feedbackDiv);
+            
+            // Append card to container
+            quizContainer.appendChild(card);
+        });
+    </script>
+</body>
+</html>
